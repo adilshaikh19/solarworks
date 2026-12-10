@@ -2,7 +2,7 @@
 
 import { ArrowLeft, Ban, PackageCheck, Pencil, Printer, Send, Trash2 } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { ERPButton } from "@/components/common/erp-button";
 import { PageLoader } from "@/components/common/page-loader";
@@ -18,6 +18,8 @@ const TH = "px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-slate-
 
 export function PoDetail({ id, canUpdate, canDelete }: { id: string; canUpdate: boolean; canDelete: boolean }) {
   const router = useRouter();
+  const from = useSearchParams().get("from");
+  const backHref = from && from.startsWith("/dashboard") ? from : "/dashboard/purchase-orders";
   const res = useResource<PoRow>(`/api/purchase-orders/${id}`);
   const [receive, setReceive] = useState<Record<number, string>>({});
   const [busy, setBusy] = useState(false);
@@ -40,7 +42,7 @@ export function PoDetail({ id, canUpdate, canDelete }: { id: string; canUpdate: 
     <div className="-m-4 min-h-screen bg-white p-3 text-[13px] sm:p-5 lg:-m-6 lg:p-6">
       <header className="mb-4 flex flex-col gap-3 border-b border-slate-200 pb-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-3">
-          <Link href="/dashboard/purchase-orders" title="Back" className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-slate-600 shadow-xs hover:bg-slate-100"><ArrowLeft className="h-4 w-4" /></Link>
+          <Link href={backHref} title="Back" className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-slate-600 shadow-xs hover:bg-slate-100"><ArrowLeft className="h-4 w-4" /></Link>
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-[18px] font-semibold tracking-tight text-slate-900">{po.number}</h1>
@@ -54,7 +56,7 @@ export function PoDetail({ id, canUpdate, canDelete }: { id: string; canUpdate: 
           {canUpdate && po.status === "draft" && <ERPButton variant="secondary" icon={Pencil} onClick={() => setEditing(true)}>Edit</ERPButton>}
           {canUpdate && po.status === "draft" && <ERPButton icon={Send} loading={busy} onClick={() => void post("issue")}>Issue PO</ERPButton>}
           {canUpdate && (po.status === "draft" || po.status === "issued") && <ERPButton variant="secondary" icon={Ban} loading={busy} onClick={() => window.confirm("Cancel this purchase order?") && void post("cancel")}>Cancel</ERPButton>}
-          {canDelete && po.status === "draft" && <ERPButton variant="danger" icon={Trash2} loading={busy} onClick={() => window.confirm("Delete this draft?") && void run(() => api(`/api/purchase-orders/${id}`, { method: "DELETE" }), () => router.push("/dashboard/purchase-orders"))}>Delete</ERPButton>}
+          {canDelete && po.status === "draft" && <ERPButton variant="danger" icon={Trash2} loading={busy} onClick={() => window.confirm("Delete this draft?") && void run(() => api(`/api/purchase-orders/${id}`, { method: "DELETE" }), () => router.push(backHref))}>Delete</ERPButton>}
         </div>
       </header>
       <FormAlert message={failure} />

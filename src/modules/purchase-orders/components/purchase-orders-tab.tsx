@@ -26,7 +26,13 @@ export function PurchaseOrdersTab({ projectId }: { projectId: string }) {
         <span className="text-[14px] font-semibold text-slate-900">Purchase Orders</span>
         <span>· {rows.length} {rows.length === 1 ? "PO" : "POs"}</span>
       </div>
-      <DataTable selectable={false} loading={loading && !data} columns={COLUMNS} data={rows} onRowClick={(p) => router.push(`/dashboard/purchase-orders/${p.id}`)} />
+      <DataTable
+        selectable={false}
+        loading={loading && !data}
+        columns={COLUMNS}
+        data={rows}
+        onRowClick={(p) => router.push(`/dashboard/purchase-orders/${p.id}?from=${encodeURIComponent(`/dashboard/projects/${projectId}?tab=supply`)}`)}
+      />
     </div>
   );
 }
