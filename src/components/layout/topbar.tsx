@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import type { Role } from "@/core/rbac/roles";
+import { GlobalSearch } from "./global-search";
 import { canSeeNavItem } from "./nav-access";
 import { EXTENDED_NAV, PRIMARY_NAV } from "./nav-config";
 import { UserMenu, type SessionUser } from "./user-menu";
@@ -49,6 +50,7 @@ export function Topbar({ user, role, onMenuClick }: Props) {
       </div>
 
       <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <GlobalSearch role={role} />
         <DropdownMenu>
           <DropdownMenuTrigger
             aria-label="Quick navigation"
