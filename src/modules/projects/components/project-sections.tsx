@@ -1,11 +1,13 @@
 "use client";
 
 import {
-  BadgePercent, CheckSquare, ClipboardList, FolderOpen, Hammer, Landmark, LayoutList,
-  PackageCheck, ReceiptText, ShieldCheck, Wrench, type LucideIcon,
+  Activity, BadgePercent, CheckSquare, ClipboardList, FolderOpen, Hammer, Landmark, LayoutList,
+  MessageSquare, PackageCheck, ReceiptText, ShieldCheck, Wrench, type LucideIcon,
 } from "lucide-react";
 import { BoqTab } from "../../boq/components/boq-tab";
-import { Timeline, type ActivityRow } from "../../contacts/components/timeline";
+import { ActivityLogPanel } from "../../contacts/components/activity-log-panel";
+import { CommunicationPanel } from "../../contacts/components/communication-panel";
+import type { ActivityRow } from "../../contacts/components/timeline";
 import { FilesTab } from "../../files/components/files-tab";
 import { InstallationsView } from "../../installations/components/installations-view";
 import { InvoicesTab } from "../../invoices/components/invoices-tab";
@@ -39,6 +41,7 @@ type BuildParams = {
 export function buildProjectSections({
   id, endpoint, project, activities, canUpdate, access, onRefreshActivities,
 }: BuildParams): ProjectNavSection[] {
+  const comm = <CommunicationPanel endpoint={`${endpoint}/activities`} items={activities} canAdd={canUpdate} onAdded={onRefreshActivities} />;
   return ([
     {
       id: "overview",
@@ -47,7 +50,7 @@ export function buildProjectSections({
       node: (
         <div className="grid gap-4 lg:grid-cols-[1.15fr_1fr]">
           <ProjectOverview project={project} />
-          <Timeline endpoint={`${endpoint}/activities`} items={activities} canAdd={canUpdate} onAdded={onRefreshActivities} />
+          {comm}
         </div>
       ),
     },
@@ -115,6 +118,18 @@ export function buildProjectSections({
       label: "Documents",
       icon: FolderOpen,
       node: <FilesTab parent={{ entityType: "project", entityId: id }} canUpdate={canUpdate} onChanged={onRefreshActivities} />,
+    },
+    {
+      id: "communication",
+      label: "Communication",
+      icon: MessageSquare,
+      node: comm,
+    },
+    {
+      id: "activity",
+      label: "Activity Log",
+      icon: Activity,
+      node: <ActivityLogPanel items={activities} />,
     },
   ] as (ProjectNavSection | false)[]).filter((s): s is ProjectNavSection => !!s);
 }
