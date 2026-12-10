@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Loader2, Search } from "lucide-react";
+import { ArrowRight, Loader2, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { SearchHit } from "@/app/api/search/route";
@@ -93,6 +93,14 @@ export function GlobalSearch({ role }: { role: Role }) {
               className="w-full bg-transparent text-[13.5px] text-slate-900 placeholder:text-slate-400 focus:outline-none"
             />
             {loading && <Loader2 className="h-4 w-4 shrink-0 animate-spin text-slate-400" />}
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close search"
+              className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
 
           <div className="max-h-[360px] overflow-y-auto p-1.5">
