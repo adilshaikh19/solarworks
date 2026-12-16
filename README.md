@@ -20,10 +20,8 @@ Manage your entire solar business from first lead to net-metering, subsidy disbu
 
 ---
 
-<!-- 📸 SCREENSHOT PLACEHOLDER: Replace with your main dashboard hero screenshot -->
 <div align="center">
-  <!-- <img src="docs/images/dashboard-preview.png" alt="SolarWorks Dashboard Preview" width="100%" /> -->
-  <p><em>[ Hero Screenshot Placeholder — Add <code>docs/images/dashboard-preview.png</code> ]</em></p>
+  <img src="docs/images/dashboard-preview.png" alt="SolarWorks Dashboard Preview" width="100%" />
 </div>
 
 ---
@@ -54,10 +52,9 @@ Most generic CRMs fall short for Solar EPC companies because they stop at lead t
 - **Tasks & Service / AMC:** Task tracking with overdue alerts and post-commissioning service tickets.
 - **Subsidy Tracker & Loans:** Dedicated trackers for PM Surya Ghar / MNRE subsidy claims and customer loan processing.
 
-<!-- 📸 SCREENSHOT PLACEHOLDER: Add module screenshots below -->
-| Lead & Proposal Builder | Project Execution & BOQ | Reports & Analytics |
+| Leads Pipeline | Project Execution Workspace | Reports & Analytics |
 | :---: | :---: | :---: |
-| *`[ Screenshot 1 ]`* | *`[ Screenshot 2 ]`* | *`[ Screenshot 3 ]`* |
+| <img src="docs/images/leads-preview.png" alt="Leads Pipeline" width="100%" /> | <img src="docs/images/project-preview.png" alt="Project Execution Workspace" width="100%" /> | <img src="docs/images/reports-preview.png" alt="Reports & Analytics" width="100%" /> |
 
 ### 3. Supply Chain & Inventory
 - **Inventory Catalog:** SKU management, stock valuation, reorder alerts, stock-in/out movement ledger, and preferred vendor mapping.
