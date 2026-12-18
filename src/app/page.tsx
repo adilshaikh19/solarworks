@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
-import { getActorOrNull } from "@/core/auth/actor";
+import { getActorAndLicense } from "@/core/auth/actor";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  redirect((await getActorOrNull()) ? "/dashboard" : "/login");
+  redirect((await getActorAndLicense().catch(() => null)) ? "/dashboard" : "/login");
 }

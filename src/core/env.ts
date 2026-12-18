@@ -7,6 +7,8 @@ const schema = z.object({
   BETTER_AUTH_URL: z.string().url().default("http://localhost:3000"),
   RESEND_API_KEY: z.string().optional(),
   MAIL_FROM: z.string().optional(),
+  /** Set to `false` on your own self-hosted copy to turn off the hosted 7-day trial. */
+  TRIAL_ENFORCED: z.enum(["true", "false"]).default("true"),
   MAIL_WEBHOOK_URL: z.string().url().optional().or(z.literal("")),
 });
 

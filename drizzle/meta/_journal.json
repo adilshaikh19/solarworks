@@ -141,6 +141,13 @@
       "when": 1796882794874,
       "tag": "0019_closed_alice",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797569597292,
+      "tag": "0020_clever_blob",
+      "breakpoints": true
     }
   ]
 }
